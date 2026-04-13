@@ -1,0 +1,7 @@
+node_modules/
+uploads/videos/*
+uploads/ads/*
+data/db.json
+!uploads/videos/.gitkeep
+!uploads/ads/.gitkeep
+!data/.gitkeep

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StreamHub - YouTube-style platform</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">StreamHub</div>
+      <form id="searchForm" class="search-form">
+        <input id="searchInput" type="search" placeholder="Search videos and channels..." />
+        <button type="submit">Search</button>
+      </form>
+      <button id="refreshBtn" class="ghost">Refresh</button>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <button data-view="home" class="nav-btn active">Home</button>
+        <button data-view="watch" class="nav-btn">Watch</button>
+        <button data-view="upload" class="nav-btn">Upload</button>
+        <button data-view="channels" class="nav-btn">Channels</button>
+        <button data-view="admin" class="nav-btn">Admin</button>
+      </aside>
+
+      <main>
+        <section id="banner" class="banner hidden"></section>
+
+        <section id="homeView" class="view">
+          <h2>Trending</h2>
+          <div id="trendingGrid" class="video-grid"></div>
+          <h2>Latest</h2>
+          <div id="latestGrid" class="video-grid"></div>
+        </section>
+
+        <section id="watchView" class="view hidden">
+          <h2>Watch</h2>
+          <div id="watchEmpty" class="empty">Select a video to start watching.</div>
+          <div id="watchPanel" class="hidden watch-panel">
+            <div class="player-shell">
+              <video id="videoPlayer" controls></video>
+              <div id="adOverlay" class="ad-overlay hidden"></div>
+            </div>
+            <div id="videoMeta"></div>
+            <div class="actions">
+              <button id="likeBtn">Like</button>
+              <button id="dislikeBtn">Dislike</button>
+            </div>
+            <form id="commentForm" class="stack">
+              <input id="commentAuthor" placeholder="Your name" />
+              <textarea id="commentText" placeholder="Add a comment..." required></textarea>
+              <button type="submit">Post Comment</button>
+            </form>
+            <div id="commentsList" class="stack"></div>
+          </div>
+        </section>
+
+        <section id="uploadView" class="view hidden">
+          <h2>Upload Video</h2>
+          <p class="muted">
+            Supports large uploads (configured by server limit, default: 8GB) with streamed
+            playback.
+          </p>
+          <form id="uploadForm" class="stack">
+            <label>Title <input name="title" required /></label>
+            <label>Description <textarea name="description"></textarea></label>
+            <label>Channel <select id="uploadChannelId" name="channelId" required></select></label>
+            <label>Tags (comma-separated) <input name="tags" /></label>
+            <label>Video File <input name="video" type="file" accept="video/*" required /></label>
+            <button type="submit">Upload</button>
+          </form>
+        </section>
+
+        <section id="channelsView" class="view hidden">
+          <h2>Channels</h2>
+          <form id="channelForm" class="stack inline">
+            <input name="name" placeholder="New channel name" required />
+            <input name="description" placeholder="Description" />
+            <button type="submit">Create Channel</button>
+          </form>
+          <div id="channelsList" class="stack"></div>
+        </section>
+
+        <section id="adminView" class="view hidden">
+          <h2>Admin Mode</h2>
+          <div id="adminLoginPanel" class="stack inline">
+            <input id="adminPin" placeholder="Enter admin PIN" />
+            <button id="adminLoginBtn">Unlock Admin</button>
+          </div>
+          <div id="adminPanel" class="hidden">
+            <div id="adminStats" class="stats"></div>
+
+            <h3>Manage Videos</h3>
+            <div id="adminVideos" class="stack"></div>
+
+            <h3>Manage Channels</h3>
+            <div id="adminChannels" class="stack"></div>
+
+            <h3>Create Ad</h3>
+            <form id="adForm" class="stack">
+              <input name="title" placeholder="Ad title" required />
+              <input name="description" placeholder="Ad description" />
+              <input name="targetUrl" placeholder="Target URL" />
+              <label
+                >Media Type
+                <select name="mediaType">
+                  <option value="image">image</option>
+                  <option value="video">video</option>
+                  <option value="text">text</option>
+                </select>
+              </label>
+              <input name="budget" type="number" step="0.01" placeholder="Budget" />
+              <label>Creative <input name="creative" type="file" /></label>
+              <button type="submit">Create Ad</button>
+            </form>
+
+            <h3>Ads</h3>
+            <div id="adminAds" class="stack"></div>
+
+            <h3>Assign Ad To Video</h3>
+            <form id="assignVideoAdForm" class="stack inline">
+              <select id="assignVideoSelect" required></select>
+              <select id="assignVideoAdSelect" required></select>
+              <select id="assignVideoPosition">
+                <option value="pre-roll">pre-roll</option>
+                <option value="mid-roll">mid-roll</option>
+                <option value="post-roll">post-roll</option>
+              </select>
+              <button type="submit">Assign</button>
+            </form>
+
+            <h3>Assign Ad To Channel</h3>
+            <form id="assignChannelAdForm" class="stack inline">
+              <select id="assignChannelSelect" required></select>
+              <select id="assignChannelAdSelect" required></select>
+              <select id="assignChannelPosition">
+                <option value="pre-roll">pre-roll</option>
+                <option value="mid-roll">mid-roll</option>
+                <option value="post-roll">post-roll</option>
+              </select>
+              <button type="submit">Assign</button>
+            </form>
+
+            <h3>Ad Assignments</h3>
+            <div id="assignmentsList" class="stack"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>

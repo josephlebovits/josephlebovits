@@ -1,0 +1,30 @@
+{
+  "name": "workspace",
+  "version": "1.0.0",
+  "description": "YouTube-style full-stack app with admin mode and ad controls",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node src/server.js",
+    "test": "node -e \"console.log('No automated tests configured yet.')\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/josephlebovits/josephlebovits.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/josephlebovits/josephlebovits/issues"
+  },
+  "homepage": "https://github.com/josephlebovits/josephlebovits#readme",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "morgan": "^1.10.1",
+    "multer": "^2.1.1",
+    "uuid": "^13.0.0"
+  }
+}
