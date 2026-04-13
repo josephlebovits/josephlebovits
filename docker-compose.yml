@@ -1,0 +1,35 @@
+services:
+  app:
+    build: .
+    container_name: streamhub-app
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      ADMIN_PIN: ${ADMIN_PIN:-1234}
+      JWT_SECRET: ${JWT_SECRET:-change-this-secret}
+      MAX_VIDEO_UPLOAD_BYTES: ${MAX_VIDEO_UPLOAD_BYTES:-8589934592}
+      MAX_AD_UPLOAD_BYTES: ${MAX_AD_UPLOAD_BYTES:-524288000}
+    volumes:
+      - ./data:/app/data
+      - ./uploads:/app/uploads
+    expose:
+      - "3000"
+
+  web:
+    image: caddy:2-alpine
+    container_name: streamhub-web
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    depends_on:
+      - app
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

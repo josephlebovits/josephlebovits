@@ -5,3 +5,4 @@ data/db.json
 !uploads/videos/.gitkeep
 !uploads/ads/.gitkeep
 !data/.gitkeep
+.env
